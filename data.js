@@ -491,16 +491,16 @@ window.BIO_DATA = {
       explain: "From Slide Quiz Q5 (p. 23 of your packet): The teacher slide marked 'runoff' as CORRECT because p. 40 'Get It?' lists the three core processes as Evaporation, Condensation, and Precipitation. Note: In the full textbook paragraph, runoff IS still a surface movement step of the water cycle!"
     },
 
-    // ---- COMPREHENSIVE QUESTIONS COVERING EVERY PAGE ----
+    // ---- COMPREHENSIVE QUESTIONS (BALANCED OPTIONS, EQUAL LENGTH & DETAIL) ----
     {
       id: "q-f1",
       topic: "foundations",
       q: "What does the Law of Conservation of Mass state about matter in ecosystems?",
       options: [
-        "Matter is created by producers using sunlight",
-        "Matter is neither created nor destroyed; it cycles through the biosphere",
-        "Matter disappears completely as energy moves up a food web",
-        "Only water is conserved; nutrients are destroyed by decomposers"
+        "Matter is created by producers from solar energy",
+        "Matter is neither created nor destroyed; it cycles",
+        "Matter disappears when consumers breathe out CO₂",
+        "Matter is destroyed by decomposers in soil"
       ],
       answer: 1,
       explain: "Page 39: The law of conservation of mass states that matter is not created or destroyed. All new life on Earth is built from existing atoms cycled through natural processes."
@@ -508,14 +508,14 @@ window.BIO_DATA = {
     {
       id: "q-f2",
       topic: "foundations",
-      q: "In the word 'biogeochemical cycle', what do the three parts 'bio', 'geo', and 'chemical' refer to?",
+      q: "In 'biogeochemical cycle', what do the three roots 'bio', 'geo', and 'chemical' refer to?",
       options: [
-        "Biology class, geography class, and chemistry lab",
-        "Living organisms, geological processes, and chemical processes",
-        "Biomass, geothermal heat, and acid rain",
-        "Biosphere, atmosphere, and lithosphere only"
+        "Living organisms, Earth processes, and chemical reactions",
+        "Biomass pyramids, ocean tides, and solar radiation",
+        "Plant leaves, animal waste, and atmospheric pressure",
+        "Bacteria colonies, groundwater wells, and mineral salts"
       ],
-      answer: 1,
+      answer: 0,
       explain: "Page 39 & H.W. notes: Bio = living organisms, Geo = Earth/geological processes, Chemical = chemical reactions/processes."
     },
     {
@@ -523,12 +523,12 @@ window.BIO_DATA = {
       topic: "foundations",
       q: "Which statement best defines a 'nutrient'?",
       options: [
-        "Only sugars produced by animals during digestion",
-        "Any substance that destroys waste in the soil",
-        "A chemical substance an organism must obtain from its environment to sustain life",
-        "Energy released as heat during cellular respiration"
+        "A sugar molecule produced only during digestion",
+        "A chemical substance obtained from the environment",
+        "A type of heat energy lost from a food chain",
+        "A waste gas released by soil bacteria into air"
       ],
-      answer: 2,
+      answer: 1,
       explain: "Page 39 & Slide 3: A nutrient is a chemical substance that an organism must obtain from its environment to sustain life (examples: C, N, P)."
     },
     {
@@ -536,23 +536,23 @@ window.BIO_DATA = {
       topic: "foundations",
       q: "Why are fewer organisms found at higher levels of a food web (Chemistry Connection, p. 39)?",
       options: [
-        "Because only a fraction of consumed matter and energy is transferred upward at each link",
-        "Because top predators do not need nutrients",
-        "Because photosynthesis happens only at the top of the food web",
-        "Because nitrogen fixation destroys biomass"
+        "Only a fraction of consumed matter and energy transfers upward",
+        "Top predators do not perform cellular respiration at all",
+        "Producers block nutrients from reaching primary consumers",
+        "Decomposers consume all biomass before it reaches animals"
       ],
       answer: 0,
-      explain: "Page 39: At each upward link in a food web, only a fraction of matter and energy consumed is transferred to produce growth and cellular respiration; much is discarded or used for life functions."
+      explain: "Page 39: At each upward link in a food web, only a fraction of matter and energy consumed is transferred to produce growth and cellular respiration; much is discarded."
     },
     {
       id: "q-f5",
       topic: "foundations",
       q: "As matter and energy move through an ecosystem (p. 39), what happens to the matter an organism consumes?",
       options: [
-        "100% is permanently stored in bones",
-        "Some reacts to release energy, some is stored, and much is discarded",
-        "It is converted into atoms of gold",
-        "It leaves the biosphere permanently"
+        "All of it is permanently locked inside animal bones",
+        "Some reacts for energy, some is stored, some is discarded",
+        "Half evaporates into clouds and half becomes rock",
+        "Most of it is destroyed during cellular respiration"
       ],
       answer: 1,
       explain: "Page 39: Some matter reacts to release energy for life functions, some is stored, and much is discarded—while total matter is conserved."
@@ -560,12 +560,12 @@ window.BIO_DATA = {
     {
       id: "q-f6",
       topic: "foundations",
-      q: "Which of the following lists the four important biogeochemical processes from Pg. 44 Homework Q1?",
+      q: "Which list names four important biogeochemical processes that cycle matter (Pg. 44 H.W. Q1)?",
       options: [
-        "Erosion, melting, freezing, boiling",
-        "Decomposition, nitrogen fixation, photosynthesis, cellular respiration",
-        "Mining, combustion, acid rain, algal blooms",
-        "Condensation, uplift, evaporation, precipitation"
+        "Erosion, melting, freezing, and condensation",
+        "Decomposition, nitrogen fixation, photosynthesis, respiration",
+        "Mining, combustion, uplift, and precipitation",
+        "Runoff, percolation, transpiration, and sedimentation"
       ],
       answer: 1,
       explain: "Pg. 44 H.W. Q1: Decomposition, nitrogen fixation, photosynthesis, and cellular respiration."
@@ -575,12 +575,12 @@ window.BIO_DATA = {
     {
       id: "q-w1",
       topic: "water",
-      q: "Approximately what percentage of atmospheric water vapor comes from oceans, lakes, and rivers via evaporation, and what percentage comes from plants via transpiration?",
+      q: "What percentage of atmospheric water vapor comes from oceans/lakes/rivers (evaporation) versus plants (transpiration)?",
       options: [
-        "50% evaporation, 50% transpiration",
-        "78% evaporation, 21% transpiration",
-        "90% evaporation, 10% transpiration",
-        "10% evaporation, 90% transpiration"
+        "50% evaporation and 50% transpiration",
+        "78% evaporation and 22% transpiration",
+        "90% evaporation and 10% transpiration",
+        "10% evaporation and 90% transpiration"
       ],
       answer: 2,
       explain: "Page 40 & Study Notes: Approximately 90% of water vapor evaporates from oceans, lakes, and rivers, and about 10% evaporates from the surfaces of plants through transpiration."
@@ -590,10 +590,10 @@ window.BIO_DATA = {
       topic: "water",
       q: "How do clouds form during condensation in the water cycle?",
       options: [
-        "Water vapor freezes directly onto ocean waves",
-        "Water vapor rises, cools, and condenses into tiny droplets around dust particles",
-        "Groundwater boils and rises through soil pores",
-        "Solar energy splits water into hydrogen and oxygen"
+        "Water vapor freezes directly onto ocean surfaces",
+        "Water vapor cools and condenses around dust particles",
+        "Groundwater boils and rises through dry soil layers",
+        "Solar energy splits liquid water into hydrogen gas"
       ],
       answer: 1,
       explain: "Page 40: Clouds form when water vapor rises, cools, and condenses into tiny water droplets around dust particles in the atmosphere."
@@ -601,12 +601,12 @@ window.BIO_DATA = {
     {
       id: "q-w3",
       topic: "water",
-      q: "What is 'percolation' in the water cycle?",
+      q: "What happens during 'percolation' in the water cycle?",
       options: [
-        "Water evaporating from tree leaves",
-        "Water flowing rapidly over concrete streets into oceans",
-        "Surface water moving/leaking downward through soil to enter groundwater (aquifers)",
-        "Rain freezing into snow inside clouds"
+        "Water evaporates from plant leaves into the air",
+        "Water flows rapidly over land into nearby rivers",
+        "Surface water moves downward through soil into groundwater",
+        "Water droplets freeze into hail inside storm clouds"
       ],
       answer: 2,
       explain: "Page 40 & Figure 18: Some surface water percolates (moves/leaks through the soil) and enters groundwater (aquifers)."
@@ -614,12 +614,12 @@ window.BIO_DATA = {
     {
       id: "q-w4",
       topic: "water",
-      q: "What drives evaporation and transpiration in the water cycle?",
+      q: "What provides the energy that drives evaporation and transpiration?",
       options: [
-        "Earth's magnetic field",
+        "Earth's magnetic poles",
         "Solar energy from the Sun",
-        "Soil bacteria",
-        "Ocean tides only"
+        "Soil nitrifying bacteria",
+        "Deep ocean currents"
       ],
       answer: 1,
       explain: "Page 40: Energy from the Sun causes water to constantly evaporate from Earth's surface."
@@ -627,12 +627,12 @@ window.BIO_DATA = {
     {
       id: "q-w5",
       topic: "water",
-      q: "Which STEM career involves civil engineers creating systems that ensure people have a continuous supply of clean, uncontaminated water?",
+      q: "Which career designs systems ensuring people have a continuous supply of clean, uncontaminated water?",
       options: [
-        "Biogeochemist",
+        "Atmospheric Chemist",
         "Water Resource Engineer",
-        "Atmospheric Denitrifier",
-        "Limestone Geologist"
+        "Marine Sedimentologist",
+        "Agricultural Biologist"
       ],
       answer: 1,
       explain: "Page 40 STEM Career Connection: Water Resource Engineers are civil engineers who create systems ensuring clean, uncontaminated water."
@@ -642,12 +642,12 @@ window.BIO_DATA = {
     {
       id: "q-c1",
       topic: "carbon",
-      q: "Which balanced chemical equation represents photosynthesis?",
+      q: "Which chemical equation represents photosynthesis?",
       options: [
         "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Energy (ATP)",
-        "6CO₂ + 6H₂O —(light energy)→ C₆H₁₂O₆ + 6O₂",
-        "N₂ + 3H₂ → 2NH₃",
-        "CO₂ + Ca → CaCO₃"
+        "6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂",
+        "6O₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6CO₂",
+        "6CO₂ + 6O₂ → C₆H₁₂O₆ + 6H₂O + Energy (ATP)"
       ],
       answer: 1,
       explain: "Slide 10 & H.W. Q2: Photosynthesis converts carbon dioxide and water using light energy into glucose (C₆H₁₂O₆) and oxygen gas (6O₂)."
@@ -655,12 +655,12 @@ window.BIO_DATA = {
     {
       id: "q-c2",
       topic: "carbon",
-      q: "During cellular respiration, living organisms:",
+      q: "What happens during cellular respiration?",
       options: [
-        "Consume CO₂ and release O₂",
-        "Consume O₂ to break down carbohydrates and release CO₂, H₂O, and ATP",
-        "Convert atmospheric N₂ into ammonium",
-        "Form calcium carbonate shells in leaves"
+        "Organisms absorb CO₂ and water to build glucose",
+        "Organisms use O₂ to break down sugar and release CO₂",
+        "Bacteria convert atmospheric N₂ into soil ammonium",
+        "Marine animals combine calcium with ocean bicarbonate"
       ],
       answer: 1,
       explain: "Page 41 & Slide 10: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Energy (ATP)."
@@ -668,12 +668,12 @@ window.BIO_DATA = {
     {
       id: "q-c3",
       topic: "carbon",
-      q: "How does carbon dioxide in ocean water lead to limestone rock formations like the White Cliffs of Dover?",
+      q: "How does carbon dioxide in ocean water form limestone cliffs like the White Cliffs of Dover?",
       options: [
-        "CO₂ forms bicarbonate (HCO₃⁻), combines with calcium to make CaCO₃ for marine shells, which settle as sediment",
-        "CO₂ freezes into solid dry-ice cliffs",
-        "Algae turn CO₂ into nitrogen gas",
-        "Fish exhale fossil fuels onto beaches"
+        "CO₂ forms bicarbonate and CaCO₃ for shells that become rock",
+        "CO₂ freezes into solid deposits along cold ocean shores",
+        "Algae convert CO₂ into coal deposits beneath coral reefs",
+        "Fish absorb CO₂ and release solid chalk onto sea floors"
       ],
       answer: 0,
       explain: "Pages 41 & Slide 10: CO₂ dissolves in water to make bicarbonate (HCO₃⁻), combines with calcium to form CaCO₃; sea creature shells fall to the ocean floor forming limestone/chalk deposits."
@@ -686,7 +686,7 @@ window.BIO_DATA = {
         "Cellular respiration",
         "Nitrogen fixation",
         "Weathering and erosion",
-        "Transpiration"
+        "Plant transpiration"
       ],
       answer: 2,
       explain: "Page 41 & Slide 10: Carbon and oxygen remain in limestone deposits until weathering and erosion release them from the rocks."
@@ -694,12 +694,12 @@ window.BIO_DATA = {
     {
       id: "q-c5",
       topic: "carbon",
-      q: "How does carbon buried as coal, oil, and natural gas return to the atmosphere?",
+      q: "How does carbon buried underground as coal, oil, and natural gas return to the atmosphere?",
       options: [
-        "Through combustion (burning fossil fuels)",
-        "Through percolation",
-        "Through denitrification",
-        "Through root nodules"
+        "Combustion of fossil fuels",
+        "Percolation into aquifers",
+        "Bacterial denitrification",
+        "Absorption by root nodules"
       ],
       answer: 0,
       explain: "Page 41 & Slide 8: Buried organic matter becomes fossil fuels; CO₂ returns to the atmosphere when those fossil fuels combust (burn)."
@@ -709,12 +709,12 @@ window.BIO_DATA = {
     {
       id: "q-n1",
       topic: "nitrogen",
-      q: "During nitrification, soil organisms convert ammonium (NH₄⁺) into which two nitrogen-oxygen compounds?",
+      q: "During nitrification, soil organisms convert ammonium (NH₄⁺) into which compounds?",
       options: [
         "Methane (CH₄) and carbon dioxide (CO₂)",
         "Nitrite (NO₂⁻) and nitrate (NO₃⁻)",
         "Phosphate (PO₄³⁻) and bicarbonate (HCO₃⁻)",
-        "Nitrogen gas (N₂) and oxygen gas (O₂)"
+        "Nitrogen gas (N₂) and ammonia (NH₃)"
       ],
       answer: 1,
       explain: "Pages 42 & Slide 14: Nitrification turns ammonium (NH₄⁺) into nitrite (NO₂⁻) and nitrate (NO₃⁻), which plants absorb to make proteins."
@@ -722,12 +722,12 @@ window.BIO_DATA = {
     {
       id: "q-n2",
       topic: "nitrogen",
-      q: "Why do plants absorb nitrates (NO₃⁻) and other fixed nitrogen compounds from soil?",
+      q: "Why do plants absorb nitrates (NO₃⁻) from the soil?",
       options: [
-        "To make proteins",
-        "To perform transpiration",
-        "To build calcium carbonate shells",
-        "To produce fossil fuels"
+        "To manufacture proteins",
+        "To carry out transpiration",
+        "To form calcium carbonate",
+        "To release oxygen gas"
       ],
       answer: 0,
       explain: "Page 42 & Slide 14: Plants absorb these nitrogen compounds and use them to make proteins."
@@ -735,12 +735,12 @@ window.BIO_DATA = {
     {
       id: "q-n3",
       topic: "nitrogen",
-      q: "What is the role of denitrification in the nitrogen cycle?",
+      q: "What happens during denitrification in the nitrogen cycle?",
       options: [
-        "It converts N₂ gas into ammonium for plants",
-        "It converts dead matter into ammonia",
-        "Soil bacteria convert NO₂⁻ and NO₃⁻ back into N₂ gas, returning it to the atmosphere",
-        "Lightning turns oxygen into acid rain"
+        "Bacteria convert atmospheric N₂ into soil ammonium",
+        "Decomposers break down dead matter into ammonia",
+        "Soil bacteria convert NO₂⁻ and NO₃⁻ back into N₂ gas",
+        "Lightning combines oxygen and nitrogen into nitrates"
       ],
       answer: 2,
       explain: "Slides 11 & 14: Denitrification is the process in which some soil bacteria convert NO₂⁻ and NO₃⁻ back into nitrogen gas (N₂), completing the cycle."
@@ -748,12 +748,12 @@ window.BIO_DATA = {
     {
       id: "q-n4",
       topic: "nitrogen",
-      q: "What are the nonliving (abiotic) and living (biotic) parts of the nitrogen cycle (H.W. Q3)?",
+      q: "Which pair correctly lists nonliving and living parts of the nitrogen cycle (H.W. Q3)?",
       options: [
-        "Nonliving: plants & animals; Living: soil nitrates & atmospheric N₂",
-        "Nonliving: soil nitrates, sediment, atmospheric N₂; Living: plants, animals, bacteria",
-        "Nonliving: decomposers; Living: lightning & factories",
-        "There are no nonliving parts in the nitrogen cycle"
+        "Nonliving: plants & animals; Living: nitrates & N₂ gas",
+        "Nonliving: nitrates, sediment, N₂; Living: plants, animals, bacteria",
+        "Nonliving: decomposers & fungi; Living: lightning & factories",
+        "Nonliving: proteins & roots; Living: ammonium & acid rain"
       ],
       answer: 1,
       explain: "Pg. 44 H.W. Q3: Nonliving parts include soil nitrates, sediment, and atmospheric nitrogen; living parts include plants, animals, and bacteria."
@@ -763,23 +763,23 @@ window.BIO_DATA = {
       topic: "nitrogen",
       q: "How do plants differ in their roles in the carbon cycle versus the nitrogen cycle (H.W. Q4)?",
       options: [
-        "Carbon fixation occurs in leaves (photosynthesis), while nitrogen fixation happens at the roots of some plants",
-        "Nitrogen fixation occurs in leaves, while carbon fixation occurs in roots",
-        "Plants only participate in the nitrogen cycle, not the carbon cycle",
-        "Plants release N₂ gas during photosynthesis"
+        "Carbon fixation occurs in leaves; nitrogen fixation occurs at roots",
+        "Nitrogen fixation occurs in leaves; carbon fixation occurs at roots",
+        "Plants fix carbon only at night; they fix nitrogen only in winter",
+        "Plants release CO₂ in leaves; they release N₂ gas in their stems"
       ],
       answer: 0,
-      explain: "Pg. 44 H.W. Q4: Plants help fix both carbon and nitrogen, but carbon fixation takes place in the leaves, whereas nitrogen fixation takes place in the roots of some plants (with root-nodule bacteria)."
+      explain: "Pg. 44 H.W. Q4: Plants help fix both carbon and nitrogen, but carbon fixation takes place in the leaves, whereas nitrogen fixation takes place in the roots of some plants."
     },
     {
       id: "q-n6",
       topic: "nitrogen",
-      q: "Which two environmental problems can result from human impacts on the nitrogen cycle (fertilizer runoff & factory emissions)?",
+      q: "Which two problems result from human fertilizer runoff and factory nitrogen emissions?",
       options: [
-        "Limestone cliffs and groundwater aquifers",
-        "Algal blooms (from fertilizer runoff) and acid rain (from factory emissions + atmospheric water)",
-        "Increased transpiration and rock uplift",
-        "Coal formation and photosynthesis"
+        "Limestone cliffs and deep aquifers",
+        "Algal blooms and acid rain",
+        "Increased transpiration and uplift",
+        "Fossil fuel burial and erosion"
       ],
       answer: 1,
       explain: "Page 42 & Slide 14: High nitrogen in fertilizer runoff causes algal blooms; nitrogen-oxygen compounds from factories combine with water in the atmosphere to contribute to acid rain."
@@ -787,12 +787,12 @@ window.BIO_DATA = {
     {
       id: "q-n7",
       topic: "nitrogen",
-      q: "Besides specialized bacteria, what natural phenomenon can create usable nitrogen-oxygen compounds directly from atmospheric nitrogen?",
+      q: "Besides bacteria, what natural event creates usable nitrogen-oxygen compounds from N₂ gas?",
       options: [
-        "Ocean currents",
-        "Lightning (electrical storms)",
-        "Limestone erosion",
-        "Condensation around dust"
+        "Ocean wave erosion",
+        "Lightning in storms",
+        "Limestone weathering",
+        "Cloud condensation"
       ],
       answer: 1,
       explain: "Pages 42 & Slide 11: Nitrogen is fixed by specialized bacteria OR by energy from lightning / electrical storms."
@@ -802,12 +802,12 @@ window.BIO_DATA = {
     {
       id: "q-p1",
       topic: "phosphorus",
-      q: "Which statement is TRUE about the phosphorus cycle compared to the water, carbon, and nitrogen cycles?",
+      q: "How does the phosphorus cycle differ from the water, carbon, and nitrogen cycles?",
       options: [
-        "Phosphorus makes up 78% of Earth's atmosphere",
-        "Phosphorus has NO major atmospheric gas phase; it cycles through soil, water, organisms, and rocks",
-        "Phosphorus is released mainly through plant transpiration",
-        "Phosphorus is only found in marine shells as CaCO₃"
+        "Phosphorus makes up nearly 78% of Earth's atmosphere",
+        "Phosphorus has no major gas phase in the atmosphere",
+        "Phosphorus enters clouds mainly through transpiration",
+        "Phosphorus is cycled only by marine animals in shells"
       ],
       answer: 1,
       explain: "Slides 15–17: Phosphorus cycles short-term through soil phosphates, producers, consumers, and decomposers, and long-term through sediments, rocks, uplift, and weathering/erosion—not through the atmosphere as a gas."
@@ -815,12 +815,12 @@ window.BIO_DATA = {
     {
       id: "q-p2",
       topic: "phosphorus",
-      q: "In the short-term (biotic) phosphorus cycle, how do decomposers contribute?",
+      q: "What is the role of decomposers in the short-term (biotic) phosphorus cycle?",
       options: [
-        "They convert phosphate into nitrogen gas",
-        "They break down dead organisms and waste, returning phosphate to the soil for reuse",
-        "They lift ocean rocks onto mountain tops",
-        "They burn fossil fuels"
+        "They convert soil phosphate into atmospheric gas",
+        "They return phosphate from wastes and dead matter to soil",
+        "They push ocean floor sediments up into mountain rocks",
+        "They release phosphate by burning buried fossil fuels"
       ],
       answer: 1,
       explain: "Page 42 & Slide 17: When organisms die or produce waste, decomposers return phosphorus to the soil, where it can be used again."
@@ -828,12 +828,12 @@ window.BIO_DATA = {
     {
       id: "q-p3",
       topic: "phosphorus",
-      q: "How does phosphorus trapped in aquatic sediments become available to land organisms again?",
+      q: "How does phosphorus trapped in ocean sediments become available to land organisms again?",
       options: [
-        "Through geological uplift followed by weathering and erosion",
-        "Through cellular respiration in fish",
-        "Through evaporation into clouds",
-        "Through denitrification by root bacteria"
+        "Geological uplift followed by weathering and erosion",
+        "Cellular respiration followed by transpiration",
+        "Evaporation from ocean surfaces into rain clouds",
+        "Denitrification by bacteria in plant root nodules"
       ],
       answer: 0,
       explain: "Slide 17: Phosphorus in aquatic sediments is transferred to land via geological changes and uplift, and weathering and erosion slowly release it back into the soil."
@@ -841,15 +841,144 @@ window.BIO_DATA = {
     {
       id: "q-p4",
       topic: "phosphorus",
-      q: "Which human activities increase the amount of phosphate cycling through the environment and can trigger algal blooms?",
+      q: "Which human activities add excess phosphate to water and can trigger algal blooms?",
       options: [
-        "Phosphate mining, sewage treatment (wastewater), and fertilizer production",
-        "Planting trees and conserving water",
-        "Solar energy panels and wind turbines",
-        "Limestone cliff weathering only"
+        "Phosphate mining, sewage treatment, and fertilizer production",
+        "Tree planting, rainwater harvesting, and soil conservation",
+        "Solar energy generation, wind turbines, and hydroelectric dams",
+        "Limestone quarrying, cloud seeding, and ocean desalination"
       ],
       answer: 0,
-      explain: "Slide 17 (Point 8–10): Phosphate mining, sewage treatment, and fertilizer production increase phosphate cycling; excess phosphate causes algal blooms in both freshwater and marine ecosystems, upsetting ecosystem balance."
+      explain: "Slide 17 (Point 8–10): Phosphate mining, sewage treatment, and fertilizer production increase phosphate cycling; excess phosphate causes algal blooms in both freshwater and marine ecosystems."
+    }
+  ],
+
+  trueFalseQuestions: [
+    {
+      id: "tf-1",
+      topic: "foundations",
+      q: "True or False: The Law of Conservation of Mass states that new matter is constantly created from sunlight by plants.",
+      answer: false,
+      explain: "False! Matter is neither created nor destroyed; all new life is built from existing atoms cycling through the biosphere."
+    },
+    {
+      id: "tf-2",
+      topic: "foundations",
+      q: "True or False: A biogeochemical cycle involves living organisms, geological processes, and chemical processes.",
+      answer: true,
+      explain: "True! Bio = living organisms, Geo = geological/Earth processes, Chemical = chemical processes."
+    },
+    {
+      id: "tf-3",
+      topic: "foundations",
+      q: "True or False: Only a fraction of the matter and energy consumed at one food-web level transfers to the next higher level.",
+      answer: true,
+      explain: "True! Some matter reacts for energy, some is stored, and much is discarded, which is why fewer organisms are found at higher levels."
+    },
+    {
+      id: "tf-4",
+      topic: "water",
+      q: "True or False: About 90% of water vapor in the atmosphere comes from plants via transpiration.",
+      answer: false,
+      explain: "False! About 90% comes from evaporation (oceans, lakes, rivers), and only about 10% comes from plant transpiration."
+    },
+    {
+      id: "tf-5",
+      topic: "water",
+      q: "True or False: Clouds form when water vapor rises, cools, and condenses around dust particles in the atmosphere.",
+      answer: true,
+      explain: "True! Tiny water droplets condense around dust particles to form clouds."
+    },
+    {
+      id: "tf-6",
+      topic: "water",
+      q: "True or False: Percolation happens when surface water flows over streets and land straight into oceans.",
+      answer: false,
+      explain: "False! Flowing over Earth's surface is RUNOFF. Percolation is water moving/leaking downward through soil to enter groundwater."
+    },
+    {
+      id: "tf-7",
+      topic: "carbon",
+      q: "True or False: Photosynthesis releases oxygen (O₂) and produces carbohydrates (C₆H₁₂O₆) from CO₂ and water.",
+      answer: true,
+      explain: "True! 6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂."
+    },
+    {
+      id: "tf-8",
+      topic: "carbon",
+      q: "True or False: Cellular respiration consumes carbon dioxide and releases oxygen into the atmosphere.",
+      answer: false,
+      explain: "False! Cellular respiration consumes OXYGEN and sugar, releasing CARBON DIOXIDE, water, and ATP energy."
+    },
+    {
+      id: "tf-9",
+      topic: "carbon",
+      q: "True or False: Carbon and oxygen enter a long-term cycle when they combine with calcium to form calcium carbonate (CaCO₃).",
+      answer: true,
+      explain: "True! Marine shells made of CaCO₃ settle on ocean floors and form limestone rock (such as the White Cliffs of Dover)."
+    },
+    {
+      id: "tf-10",
+      topic: "carbon",
+      q: "True or False: Burning fossil fuels (combustion) locks carbon underground for millions of years.",
+      answer: false,
+      explain: "False! Fossil fuel FORMATION locks carbon underground; COMBUSTION releases that stored CO₂ back into the atmosphere."
+    },
+    {
+      id: "tf-11",
+      topic: "nitrogen",
+      q: "True or False: Plants can directly absorb atmospheric nitrogen gas (N₂) through their leaves to make proteins.",
+      answer: false,
+      explain: "False! Even though air is 78.08% N₂, plants cannot use N₂ directly—it must first be fixed into ammonium (NH₄⁺) and nitrates (NO₃⁻)."
+    },
+    {
+      id: "tf-12",
+      topic: "nitrogen",
+      q: "True or False: Lightning and specialized bacteria can both convert atmospheric nitrogen into forms useful to plants.",
+      answer: true,
+      explain: "True! Both nitrogen-fixing bacteria and electrical storms (lightning) convert N₂ into usable compounds."
+    },
+    {
+      id: "tf-13",
+      topic: "nitrogen",
+      q: "True or False: Denitrification converts nitrite (NO₂⁻) and nitrate (NO₃⁻) back into nitrogen gas (N₂).",
+      answer: true,
+      explain: "True! Soil denitrifying bacteria convert fixed nitrogen back into N₂ gas, returning it to the atmosphere."
+    },
+    {
+      id: "tf-14",
+      topic: "nitrogen",
+      q: "True or False: In plants, carbon fixation happens in the roots while nitrogen fixation happens in the leaves.",
+      answer: false,
+      explain: "False! It is the opposite (Pg. 44 H.W. Q4): carbon fixation takes place in the LEAVES, while nitrogen fixation occurs at the ROOTS of some plants."
+    },
+    {
+      id: "tf-15",
+      topic: "nitrogen",
+      q: "True or False: Nitrogen-oxygen compounds released by factories can combine with atmospheric water to form acid rain.",
+      answer: true,
+      explain: "True! Fertilizer runoff causes algal blooms, while factory nitrogen-oxygen emissions contribute to acid rain."
+    },
+    {
+      id: "tf-16",
+      topic: "phosphorus",
+      q: "True or False: Phosphorus cycles rapidly through the atmosphere as a gas just like carbon and nitrogen.",
+      answer: false,
+      explain: "False! Phosphorus has NO major atmospheric gas phase—it cycles through soil, water, organisms, and rocks."
+    },
+    {
+      id: "tf-17",
+      topic: "phosphorus",
+      q: "True or False: Phosphorus is essential for the growth and development of living organisms.",
+      answer: true,
+      explain: "True! Slide 16–17: Phosphorus is essential for the growth and development of organisms."
+    },
+    {
+      id: "tf-18",
+      topic: "phosphorus",
+      q: "True or False: Excess phosphate from fertilizers or sewage can trigger algal blooms in both freshwater and marine ecosystems.",
+      answer: true,
+      explain: "True! Slide 17 Point 9–10: Too much phosphate causes algal blooms in both freshwater and marine ecosystems, upsetting ecosystem balance."
     }
   ]
 };

@@ -1,8 +1,9 @@
 // Streamlined, topic-by-topic + custom-part-testing app.js for Grade 9 Cycling of Matter
+// Features: Auto-requeue missed questions in-quiz, shuffled balanced MCQs, True/False mode, and Word-to-Definition Matcher.
 
 (function () {
   const DATA = window.BIO_DATA;
-  const STORAGE_KEY = "bio_g9_cycling_matter_v2";
+  const STORAGE_KEY = "bio_g9_cycling_matter_v3";
 
   const defaultState = {
     quizzesCompleted: 0,
@@ -42,7 +43,46 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
   }
 
-  // Map Homework questions to topics so students see each H.W. question in its matching topic
+  function shuffle(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  // Shuffle MCQ options cleanly while tracking the correct index
+  function prepareQuizQuestion(rawQ, isRetry = false, retryNum = 0) {
+    if (rawQ.type === "tf" || typeof rawQ.answer === "boolean") {
+      return {
+        ...rawQ,
+        type: "tf",
+        isRetry,
+        instanceId: isRetry ? `${rawQ.id}_retry_${retryNum}` : rawQ.id
+      };
+    }
+    // Keep exact slide options order only if slideExact, or shuffle all MCQs? Shuffling options makes it even less guessable!
+    const indexed = rawQ.options.map((text, idx) => ({ text, isRight: idx === rawQ.answer }));
+    const mixed = shuffle(indexed);
+    return {
+      ...rawQ,
+      type: "mcq",
+      options: mixed.map(x => x.text),
+      answer: mixed.findIndex(x => x.isRight),
+      isRetry,
+      instanceId: isRetry ? `${rawQ.id}_retry_${retryNum}` : rawQ.id
+    };
+  }
+
+  function getAllQuestions(format = "both") {
+    const mcqs = DATA.quizQuestions.map(q => ({ ...q, type: "mcq" }));
+    const tfs = DATA.trueFalseQuestions.map(q => ({ ...q, type: "tf" }));
+    if (format === "mcq") return mcqs;
+    if (format === "tf") return tfs;
+    return [...mcqs, ...tfs];
+  }
+
   const hwTopicMap = {
     "hw-1": "foundations",
     "hw-2": "carbon",
@@ -53,9 +93,7 @@
   };
 
   // ---------- TOP NAVIGATION ----------
-  let currentView = "learn";
   window.switchView = function (viewName) {
-    currentView = viewName;
     document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
     const target = document.getElementById("view-" + viewName);
     if (target) target.classList.add("active");
@@ -88,7 +126,7 @@
 
   // ---------- VIEW 1: STUDY BY TOPIC ----------
   let activeTopicId = "foundations";
-  let topicPracticeTab = "flashcards"; // 'flashcards' | 'diagram' | 'flow' | 'hw'
+  let topicPracticeTab = "flashcards";
   let fcIndexByTopic = {};
   let fcFlipped = false;
   let diagramMode = "explore";
@@ -98,6 +136,7 @@
   let flowOrders = {};
   let hwInputs = {};
   let hwRevealed = {};
+  let wordMatchStateByScope = {};
 
   function selectTopic(topicId) {
     activeTopicId = topicId;
@@ -105,8 +144,7 @@
     activeHotspotId = null;
     challengeSolved.clear();
     challengeTargetLabelId = null;
-    // Default to diagram if topic has one, else flashcards
-    topicPracticeTab = DATA.diagrams[topicId] ? "diagram" : "flashcards";
+    topicPracticeTab = DATA.diagrams[topicId] ? "diagram" : "wordmatch";
     renderLearnView();
   }
 
@@ -116,7 +154,7 @@
     const stepper = document.getElementById("topicStepper");
     stepper.innerHTML = DATA.topics.map((t, idx) => {
       const ts = state.topicScores[t.id] || { right: 0, total: 0 };
-      const qCount = DATA.quizQuestions.filter(q => q.topic === t.id).length;
+      const qCount = getAllQuestions("both").filter(q => q.topic === t.id).length;
       const pct = ts.total > 0 ? Math.round((ts.right / ts.total) * 100) + "% quiz" : `${qCount} quiz Qs`;
       return `
         <button class="step-tab ${t.id === activeTopicId ? "active" : ""}" data-select-topic="${t.id}">
@@ -152,7 +190,7 @@
     const nextTopic = DATA.topics[topicIdx + 1] || null;
     const notes = DATA.cramNotes.filter(n => n.topic === activeTopicId);
     const videos = DATA.videoLinks.filter(v => v.topic === activeTopicId);
-    const topicQs = DATA.quizQuestions.filter(q => q.topic === activeTopicId);
+    const topicQs = getAllQuestions("both").filter(q => q.topic === activeTopicId);
     const topicCards = DATA.flashcards.filter(c => c.topic === activeTopicId);
     const topicFlows = DATA.flowChains.filter(f => f.topic === activeTopicId);
     const topicHws = DATA.homeworkPg44.filter(h => hwTopicMap[h.id] === activeTopicId);
@@ -160,6 +198,7 @@
 
     const availableTabs = [];
     if (hasDiagram) availableTabs.push({ id: "diagram", label: "Interactive Diagram" });
+    availableTabs.push({ id: "wordmatch", label: `Match Words (${topicCards.length})` });
     availableTabs.push({ id: "flashcards", label: `Flashcards (${topicCards.length})` });
     if (topicFlows.length) availableTabs.push({ id: "flow", label: `Order the Steps (${topicFlows.length})` });
     if (topicHws.length) availableTabs.push({ id: "hw", label: `Pg. 44 H.W. (${topicHws.length})` });
@@ -176,7 +215,7 @@
           <h2>${topic.title}</h2>
           <p class="muted" style="margin:0">${topic.subtitle}</p>
         </div>
-        <button class="btn btn-primary" onclick="startQuiz('${topic.id}')">
+        <button class="btn btn-primary" onclick="startQuiz('${topic.id}', 'both')">
           Quiz Only This Part (${topicQs.length} Qs) →
         </button>
       </div>
@@ -242,14 +281,14 @@
           <span class="step-badge">3</span>
           <div>
             <h3 style="margin:0">Ready to check ${topic.title}?</h3>
-            <p class="muted" style="margin:2px 0 0; font-size:0.88rem">Take a short ${topicQs.length}-question quiz on just this topic.</p>
+            <p class="muted" style="margin:2px 0 0; font-size:0.88rem">Includes Multiple Choice + True/False. Missed questions come back later until you pass them.</p>
           </div>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap">
-          <button class="btn btn-primary" onclick="startQuiz('${topic.id}')">Test ${topic.title} (${topicQs.length} Qs)</button>
+          <button class="btn btn-primary" onclick="startQuiz('${topic.id}', 'both')">Test ${topic.title} (${topicQs.length} Qs)</button>
           ${nextTopic
             ? `<button class="btn btn-secondary" id="btnNextTopic">Next: Part ${topicIdx + 2} (${nextTopic.title}) →</button>`
-            : `<button class="btn btn-secondary" onclick="startQuiz('all')">Take Full 32-Q Exam →</button>`
+            : `<button class="btn btn-secondary" onclick="startQuiz('all', 'both')">Take Full Exam →</button>`
           }
         </div>
       </div>
@@ -272,12 +311,124 @@
 
     const body = document.getElementById("topicPracticeBody");
     if (topicPracticeTab === "diagram" && hasDiagram) renderSingleDiagram(body, activeTopicId);
+    else if (topicPracticeTab === "wordmatch") renderWordMatch(body, topicCards, `topic_${activeTopicId}`);
     else if (topicPracticeTab === "flashcards") renderTopicFlashcards(body, topicCards);
     else if (topicPracticeTab === "flow") renderTopicFlows(body, topicFlows);
     else if (topicPracticeTab === "hw") renderHomeworkList(body, topicHws);
   }
 
-  // ---------- TOPIC PRACTICE SUB-WIDGETS ----------
+  // ---------- WORD & DEFINITION MATCHER (REUSABLE) ----------
+  function getWordMatchState(scopeKey, cards) {
+    if (!wordMatchStateByScope[scopeKey]) {
+      const rounds = [];
+      const shuffledAll = shuffle(cards);
+      const chunkSize = 6;
+      for (let i = 0; i < shuffledAll.length; i += chunkSize) {
+        rounds.push(shuffledAll.slice(i, i + chunkSize));
+      }
+      wordMatchStateByScope[scopeKey] = {
+        rounds,
+        roundIdx: 0,
+        selectedWord: null,
+        wrongWord: null,
+        matchedIds: new Set(),
+        shuffledDefs: rounds.length ? shuffle(rounds[0]) : []
+      };
+    }
+    return wordMatchStateByScope[scopeKey];
+  }
+
+  function renderWordMatch(root, cards, scopeKey) {
+    const st = getWordMatchState(scopeKey, cards);
+    if (!st.rounds.length) {
+      root.innerHTML = "<p class='muted'>No terms found.</p>";
+      return;
+    }
+    const roundCards = st.rounds[st.roundIdx];
+    const allMatchedInRound = st.matchedIds.size === roundCards.length;
+
+    root.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px">
+        <div>
+          <strong>Match the Word with its Definition</strong>
+          <span class="muted" style="font-size:0.86rem"> • Round ${st.roundIdx + 1} of ${st.rounds.length} (${st.matchedIds.size}/${roundCards.length} matched)</span>
+        </div>
+        <div style="display:flex; gap:8px">
+          ${st.rounds.length > 1 && allMatchedInRound && st.roundIdx < st.rounds.length - 1
+            ? `<button class="btn btn-sm btn-primary" id="wmNextRound">Next Round →</button>`
+            : ""
+          }
+          <button class="btn btn-sm btn-ghost" id="wmReset">Reshuffle</button>
+        </div>
+      </div>
+
+      ${allMatchedInRound ? `
+        <div class="feedback-box ok" style="margin-bottom:12px">
+          <strong>Round ${st.roundIdx + 1} complete!</strong>
+          ${st.roundIdx < st.rounds.length - 1 ? "Click <em>Next Round</em> for the remaining words." : "You matched every word in this set!"}
+        </div>
+      ` : `<p class="muted" style="margin:0 0 10px; font-size:0.86rem">Click a term on the left, then click its matching definition on the right.</p>`}
+
+      <div class="match-grid">
+        <div class="match-col">
+          ${roundCards.map(c => `
+            <button class="match-item ${st.matchedIds.has(c.id) ? "matched" : ""} ${st.selectedWord === c.id ? "selected" : ""} ${st.wrongWord === c.id ? "wrong" : ""}"
+              data-wm-word="${c.id}" ${st.matchedIds.has(c.id) ? "disabled" : ""}>
+              ${c.term}
+            </button>
+          `).join("")}
+        </div>
+        <div class="match-col">
+          ${st.shuffledDefs.map(c => `
+            <button class="match-item ${st.matchedIds.has(c.id) ? "matched" : ""}"
+              data-wm-def="${c.id}" ${st.matchedIds.has(c.id) ? "disabled" : ""}>
+              ${c.def}
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `;
+
+    root.querySelectorAll("[data-wm-word]").forEach(b => b.addEventListener("click", () => {
+      st.selectedWord = b.dataset.wmWord;
+      st.wrongWord = null;
+      renderWordMatch(root, cards, scopeKey);
+    }));
+
+    root.querySelectorAll("[data-wm-def]").forEach(b => b.addEventListener("click", () => {
+      if (!st.selectedWord) return;
+      if (st.selectedWord === b.dataset.wmDef) {
+        st.matchedIds.add(b.dataset.wmDef);
+        if (!state.masteredCards.includes(b.dataset.wmDef)) {
+          state.masteredCards.push(b.dataset.wmDef);
+          saveState();
+        }
+        st.selectedWord = null;
+        st.wrongWord = null;
+      } else {
+        st.wrongWord = st.selectedWord;
+        st.selectedWord = null;
+      }
+      renderWordMatch(root, cards, scopeKey);
+    }));
+
+    const nextR = document.getElementById("wmNextRound");
+    if (nextR) nextR.addEventListener("click", () => {
+      st.roundIdx += 1;
+      st.matchedIds = new Set();
+      st.selectedWord = null;
+      st.wrongWord = null;
+      st.shuffledDefs = shuffle(st.rounds[st.roundIdx]);
+      renderWordMatch(root, cards, scopeKey);
+    });
+
+    document.getElementById("wmReset").addEventListener("click", () => {
+      delete wordMatchStateByScope[scopeKey];
+      renderWordMatch(root, cards, scopeKey);
+    });
+  }
+
+  // ---------- DIAGRAM, FLASHCARDS, FLOWS, HOMEWORK ----------
   function buildDiagramSvg(key) {
     const diag = DATA.diagrams[key];
     let bg = "";
@@ -515,11 +666,7 @@
 
   function initFlowOrder(chain) {
     if (!flowOrders[chain.id]) {
-      const arr = chain.steps.map((text, idx) => ({ text, idx }));
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-      }
+      const arr = shuffle(chain.steps.map((text, idx) => ({ text, idx })));
       flowOrders[chain.id] = { items: arr, checked: false };
     }
     return flowOrders[chain.id];
@@ -628,10 +775,12 @@
 
   // ---------- VIEW 2: TEST ANY PART (QUIZ CENTER) ----------
   let activeQuiz = null;
-  let activeSkillDrill = null; // null | 'formulas' | 'sorter' | 'flashcards' | 'homework'
+  let activeSkillDrill = null; // null | 'formulas' | 'sorter' | 'homework' | 'wordmatch'
+  let wordMatchFilter = "all";
   let matchState = { selectedFormula: null, matched: new Set(), shuffledMeanings: null, wrongFormula: null };
   let sorterDecisions = {};
   let customSelectedTopics = new Set(["water", "carbon"]);
+  let customFormat = "both"; // 'both' | 'mcq' | 'tf'
   let customQuestionLimit = "all";
 
   function renderQuizView() {
@@ -639,18 +788,20 @@
     if (activeQuiz) { renderActiveQuiz(root); return; }
     if (activeSkillDrill) { renderSkillDrill(root); return; }
 
+    const allQs = getAllQuestions("both");
+    const tfCount = DATA.trueFalseQuestions.length;
     const slideCount = DATA.quizQuestions.filter(q => q.slideExact).length;
 
     root.innerHTML = `
       <div style="margin-bottom:18px">
         <h1 style="margin:0 0 4px; font-size:1.55rem">Pick Exactly What You Want to Test</h1>
-        <p class="muted" style="margin:0">Test one single topic, mix specific topics, or practice formulas, flashcards, and homework separately.</p>
+        <p class="muted" style="margin:0">Any wrong answer automatically comes back later in the same quiz so you lock it in before finishing.</p>
       </div>
 
-      <h3 style="margin:0 0 10px">1. Test One Specific Topic (Quick Quizzes)</h3>
+      <h3 style="margin:0 0 10px">1. Test One Specific Topic (MCQ + True/False)</h3>
       <div class="quiz-builder-grid">
         ${DATA.topics.map((t, idx) => {
-          const qs = DATA.quizQuestions.filter(q => q.topic === t.id);
+          const qs = allQs.filter(q => q.topic === t.id);
           const ts = state.topicScores[t.id];
           return `
             <div class="pick-card">
@@ -659,21 +810,39 @@
                 <h3>${t.title}</h3>
                 <p>${ts.total ? `Current accuracy: <strong>${Math.round((ts.right / ts.total) * 100)}%</strong>` : "Not tested yet"}</p>
               </div>
-              <button class="btn btn-sm btn-primary" onclick="startQuiz('${t.id}')">Test This Part →</button>
+              <button class="btn btn-sm btn-primary" onclick="startQuiz('${t.id}', 'both')">Test This Part →</button>
             </div>
           `;
         }).join("")}
       </div>
 
-      <h3 style="margin:22px 0 10px">2. Test Special Skills &amp; Exact Packet Quizzes</h3>
+      <h3 style="margin:22px 0 10px">2. Test by Question Type &amp; Matching</h3>
       <div class="quiz-builder-grid">
+        <div class="pick-card">
+          <div>
+            <span class="pill pill-accent">True or False</span>
+            <h3>True / False Blitz (${tfCount} Qs)</h3>
+            <p>Quickly catch common traps across all 5 parts.</p>
+          </div>
+          <button class="btn btn-sm btn-primary" onclick="startQuiz('all', 'tf')">Start True / False</button>
+        </div>
+
+        <div class="pick-card">
+          <div>
+            <span class="pill pill-blue">25 Vocabulary Terms</span>
+            <h3>Match Word &amp; Definition</h3>
+            <p>Match key words to their definitions (all terms or by topic).</p>
+          </div>
+          <button class="btn btn-sm btn-secondary" onclick="openSkillDrill('wordmatch')">Play Word Match</button>
+        </div>
+
         <div class="pick-card">
           <div>
             <span class="pill pill-accent">Pages 19–23</span>
             <h3>Teacher Slide Quiz (${slideCount} Qs)</h3>
             <p>The exact 5 questions from the end of your teacher's slides.</p>
           </div>
-          <button class="btn btn-sm btn-secondary" onclick="startQuiz('slide')">Start Slide Quiz</button>
+          <button class="btn btn-sm btn-secondary" onclick="startQuiz('slide', 'mcq')">Start Slide Quiz</button>
         </div>
 
         <div class="pick-card">
@@ -698,7 +867,7 @@
           <div>
             <span class="pill pill-blue">Pg. 44 H.W.</span>
             <h3>Written Homework (6 Qs)</h3>
-            <p>Practice all 6 Pg. 44 questions with automatic keyword checks.</p>
+            <p>Practice all 6 Pg. 44 questions with keyword checks.</p>
           </div>
           <button class="btn btn-sm btn-secondary" onclick="openSkillDrill('homework')">Test Homework</button>
         </div>
@@ -707,27 +876,27 @@
           <div>
             <span class="pill pill-warn">Missed Queue</span>
             <h3>Drill Missed (${state.missedIds.length})</h3>
-            <p>Only questions you got wrong earlier until your missed queue hits 0.</p>
+            <p>Only questions you got wrong earlier until your queue hits 0.</p>
           </div>
-          <button class="btn btn-sm btn-secondary" onclick="startQuiz('missed')" ${state.missedIds.length === 0 ? "disabled" : ""}>Drill Missed</button>
+          <button class="btn btn-sm btn-secondary" onclick="startQuiz('missed', 'both')" ${state.missedIds.length === 0 ? "disabled" : ""}>Drill Missed</button>
         </div>
 
         <div class="pick-card" style="border-color:var(--accent)">
           <div>
             <span class="pill pill-accent">Everything</span>
-            <h3>Full Exam (${DATA.quizQuestions.length} Qs)</h3>
-            <p>Test all 5 modules together in one complete mock test.</p>
+            <h3>Full Exam (${allQs.length} Qs)</h3>
+            <p>All MCQs + True/False across all 5 parts.</p>
           </div>
-          <button class="btn btn-sm btn-primary" onclick="startQuiz('all')">Start Full Exam</button>
+          <button class="btn btn-sm btn-primary" onclick="startQuiz('all', 'both')">Start Full Exam</button>
         </div>
       </div>
 
       <div class="custom-mix-box">
-        <h3 style="margin:0 0 4px">3. Build a Custom Quiz (Mix Any Topics)</h3>
-        <p class="muted" style="margin:0; font-size:0.88rem">Check only the parts you want to combine right now:</p>
+        <h3 style="margin:0 0 4px">3. Build a Custom Quiz (Mix Any Topics &amp; Format)</h3>
+        <p class="muted" style="margin:0; font-size:0.88rem">Check only the parts you want to be tested on:</p>
         <div class="check-grid">
           ${DATA.topics.map(t => {
-            const count = DATA.quizQuestions.filter(q => q.topic === t.id).length;
+            const count = allQs.filter(q => q.topic === t.id).length;
             return `
               <label class="check-pill">
                 <input type="checkbox" value="${t.id}" ${customSelectedTopics.has(t.id) ? "checked" : ""} data-mix-topic />
@@ -736,11 +905,19 @@
             `;
           }).join("")}
         </div>
-        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap">
+        <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap">
+          <label style="font-size:0.88rem; font-weight:600">
+            Format:
+            <select id="mixFormatSelect" style="padding:7px 10px; border-radius:8px; border:1px solid var(--border); font-family:inherit; margin-left:6px">
+              <option value="both" ${customFormat === "both" ? "selected" : ""}>Multiple Choice + True/False</option>
+              <option value="mcq" ${customFormat === "mcq" ? "selected" : ""}>Multiple Choice Only</option>
+              <option value="tf" ${customFormat === "tf" ? "selected" : ""}>True / False Only</option>
+            </select>
+          </label>
           <label style="font-size:0.88rem; font-weight:600">
             Length:
             <select id="mixLimitSelect" style="padding:7px 10px; border-radius:8px; border:1px solid var(--border); font-family:inherit; margin-left:6px">
-              <option value="all" ${customQuestionLimit === "all" ? "selected" : ""}>All selected questions</option>
+              <option value="all" ${customQuestionLimit === "all" ? "selected" : ""}>All matching questions</option>
               <option value="5" ${customQuestionLimit === "5" ? "selected" : ""}>Quick 5 questions</option>
               <option value="10" ${customQuestionLimit === "10" ? "selected" : ""}>10 questions</option>
             </select>
@@ -754,6 +931,9 @@
       if (cb.checked) customSelectedTopics.add(cb.value);
       else customSelectedTopics.delete(cb.value);
     }));
+    document.getElementById("mixFormatSelect").addEventListener("change", e => {
+      customFormat = e.target.value;
+    });
     document.getElementById("mixLimitSelect").addEventListener("change", e => {
       customQuestionLimit = e.target.value;
     });
@@ -762,18 +942,9 @@
         alert("Select at least 1 topic above!");
         return;
       }
-      let pool = DATA.quizQuestions.filter(q => customSelectedTopics.has(q.topic)).sort(() => Math.random() - 0.5);
+      let pool = shuffle(getAllQuestions(customFormat).filter(q => customSelectedTopics.has(q.topic)));
       if (customQuestionLimit !== "all") pool = pool.slice(0, Number(customQuestionLimit));
-      activeQuiz = {
-        label: `Custom Mix (${[...customSelectedTopics].length} topics)`,
-        mode: "custom",
-        questions: pool,
-        index: 0,
-        answers: {},
-        checked: {},
-        finished: false
-      };
-      renderQuizView();
+      launchQuizObject(`Custom Mix (${customSelectedTopics.size} parts)`, "custom", pool);
     });
   }
 
@@ -789,8 +960,31 @@
       </div>
     `;
 
-    if (activeSkillDrill === "formulas") {
-      if (!matchState.shuffledMeanings) matchState.shuffledMeanings = [...DATA.formulaMatches].sort(() => Math.random() - 0.5);
+    if (activeSkillDrill === "wordmatch") {
+      const filteredCards = wordMatchFilter === "all"
+        ? DATA.flashcards
+        : DATA.flashcards.filter(c => c.topic === wordMatchFilter);
+      root.innerHTML = backBar + `
+        <div class="step-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px">
+            <h2 style="margin:0">Match Word &amp; Definition</h2>
+            <div class="mini-tabs" style="margin:0">
+              <button class="mini-tab ${wordMatchFilter === "all" ? "active" : ""}" data-wmf="all">All (${DATA.flashcards.length})</button>
+              ${DATA.topics.map(t => `
+                <button class="mini-tab ${wordMatchFilter === t.id ? "active" : ""}" data-wmf="${t.id}">${t.title}</button>
+              `).join("")}
+            </div>
+          </div>
+          <div id="wmMount"></div>
+        </div>
+      `;
+      root.querySelectorAll("[data-wmf]").forEach(b => b.addEventListener("click", () => {
+        wordMatchFilter = b.dataset.wmf;
+        renderSkillDrill(root);
+      }));
+      renderWordMatch(document.getElementById("wmMount"), filteredCards, `drill_${wordMatchFilter}`);
+    } else if (activeSkillDrill === "formulas") {
+      if (!matchState.shuffledMeanings) matchState.shuffledMeanings = shuffle(DATA.formulaMatches);
       root.innerHTML = backBar + `
         <div class="step-card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px">
@@ -887,57 +1081,83 @@
     });
   }
 
-  window.startQuiz = function (mode) {
+  function launchQuizObject(label, mode, rawPool, format = "both") {
+    const queue = rawPool.map(q => prepareQuizQuestion(q, false, 0));
+    activeQuiz = {
+      label,
+      mode,
+      format,
+      initialIds: rawPool.map(q => q.id),
+      queue,
+      index: 0,
+      answers: {},       // keyed by instanceId
+      checked: {},       // keyed by instanceId
+      firstTryRight: {}, // keyed by base question id
+      retryCounts: {},   // keyed by base question id
+      finished: false
+    };
+    switchView("quiz");
+  }
+
+  window.startQuiz = function (mode, format = "both") {
     activeSkillDrill = null;
     let pool = [];
     let label = "";
+    const allQs = getAllQuestions(format);
+
     if (mode === "all") {
-      pool = [...DATA.quizQuestions].sort(() => Math.random() - 0.5);
-      label = "Full Lesson Exam";
+      pool = shuffle(allQs);
+      label = format === "tf" ? "True / False Blitz" : "Full Lesson Exam";
     } else if (mode === "slide") {
-      pool = DATA.quizQuestions.filter(q => q.slideExact);
+      pool = DATA.quizQuestions.filter(q => q.slideExact).map(q => ({ ...q, type: "mcq" }));
       label = "Teacher Slide Quiz (Pages 19–23)";
     } else if (mode === "missed") {
-      pool = DATA.quizQuestions.filter(q => state.missedIds.includes(q.id));
+      pool = shuffle(getAllQuestions("both").filter(q => state.missedIds.includes(q.id)));
       label = "Missed Questions Drill";
     } else {
-      pool = DATA.quizQuestions.filter(q => q.topic === mode);
+      pool = shuffle(allQs.filter(q => q.topic === mode));
       const t = DATA.topics.find(x => x.id === mode);
       label = t ? t.title : mode;
     }
 
-    activeQuiz = { label, mode, questions: pool, index: 0, answers: {}, checked: {}, finished: false };
-    switchView("quiz");
+    launchQuizObject(label, mode, pool, format);
   };
 
   function renderActiveQuiz(root) {
     const qz = activeQuiz;
     if (qz.finished) {
-      const total = qz.questions.length;
-      const right = qz.questions.filter(q => qz.answers[q.id] === q.answer).length;
-      const pct = Math.round((right / total) * 100);
+      const uniqueCount = qz.initialIds.length;
+      const firstRightCount = qz.initialIds.filter(id => qz.firstTryRight[id] === true).length;
+      const pct = uniqueCount ? Math.round((firstRightCount / uniqueCount) * 100) : 100;
+      const totalRetries = qz.queue.length - uniqueCount;
+
       root.innerHTML = `
         <div class="quiz-shell">
           <div class="quiz-q-card" style="text-align:center">
             <span class="pill pill-accent">${qz.label} Complete</span>
             <h1 style="font-size:2.5rem; margin:10px 0 4px; color:var(--accent)">${pct}%</h1>
-            <p class="muted" style="margin:0 0 18px">You got <strong>${right} out of ${total}</strong> right.</p>
+            <p class="muted" style="margin:0 0 8px">First-try score: <strong>${firstRightCount} out of ${uniqueCount}</strong></p>
+            <p style="margin:0 0 18px; font-size:0.9rem; color:var(--ok); font-weight:600">
+              ${totalRetries > 0 ? `All ${totalRetries} missed attempt(s) came back and were passed! ✓` : "Clean sweep — zero missed questions! ✓"}
+            </p>
             <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap">
               <button class="btn btn-primary" id="btnRetry">Retake This Part</button>
               <button class="btn btn-secondary" id="btnPickAnother">Pick Another Part</button>
-              ${state.missedIds.length > 0 ? `<button class="btn btn-ghost" onclick="startQuiz('missed')">Drill Missed (${state.missedIds.length})</button>` : ""}
             </div>
           </div>
+
           <div style="margin-top:18px; display:flex; flex-direction:column; gap:12px">
-            ${qz.questions.map((q, i) => {
-              const ok = qz.answers[q.id] === q.answer;
+            ${qz.initialIds.map((baseId, i) => {
+              const q = qz.queue.find(item => item.id === baseId);
+              const ok = qz.firstTryRight[baseId];
+              const ansText = q.type === "tf" ? (q.answer ? "True" : "False") : q.options[q.answer];
               return `
                 <div class="quiz-q-card">
-                  <div style="font-weight:700; color:${ok ? "var(--ok)" : "var(--bad)"}; margin-bottom:4px">
-                    Q${i + 1}: ${ok ? "Correct ✓" : "Missed ✗"}
+                  <div style="font-weight:700; color:${ok ? "var(--ok)" : "var(--warn)"}; margin-bottom:4px">
+                    Q${i + 1}: ${ok ? "Correct on 1st Try ✓" : "Missed first, then passed on retry ↻"}
                   </div>
                   <div style="font-weight:600; margin-bottom:6px">${q.q}</div>
-                  <div style="font-size:0.88rem"><strong>Answer:</strong> ${q.options[q.answer]}</div>
+                  <div style="font-size:0.88rem"><strong>Answer:</strong> ${ansText}</div>
                   <div class="muted" style="font-size:0.85rem; margin-top:4px">${q.explain}</div>
                 </div>
               `;
@@ -945,14 +1165,16 @@
           </div>
         </div>
       `;
+
       document.getElementById("btnRetry").addEventListener("click", () => {
         const m = qz.mode;
+        const fmt = qz.format;
         if (m === "custom") {
-          activeQuiz = { ...qz, index: 0, answers: {}, checked: {}, finished: false };
-          renderQuizView();
+          const basePool = shuffle(getAllQuestions(fmt).filter(q => qz.initialIds.includes(q.id)));
+          launchQuizObject(qz.label, "custom", basePool, fmt);
         } else {
           activeQuiz = null;
-          startQuiz(m);
+          startQuiz(m, fmt);
         }
       });
       document.getElementById("btnPickAnother").addEventListener("click", () => {
@@ -962,52 +1184,85 @@
       return;
     }
 
-    const q = qz.questions[qz.index];
-    const picked = qz.answers[q.id];
-    const isChecked = !!qz.checked[q.id];
+    const q = qz.queue[qz.index];
+    const picked = qz.answers[q.instanceId];
+    const isChecked = !!qz.checked[q.instanceId];
     const letters = ["A", "B", "C", "D"];
+    const isCorrect = picked === q.answer;
 
     root.innerHTML = `
       <div class="quiz-shell">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; flex-wrap:wrap">
-          <div><strong>${qz.label}</strong> <span class="muted">• Question ${qz.index + 1} of ${qz.questions.length}</span></div>
+          <div>
+            <strong>${qz.label}</strong>
+            <span class="muted"> • Question ${qz.index + 1} of ${qz.queue.length}</span>
+          </div>
           <button class="btn btn-sm btn-ghost" id="btnExitQuiz">← Pick Another Part</button>
         </div>
 
         <div class="progress-bar" style="margin-bottom:16px">
-          <div class="progress-fill" style="width:${((qz.index + 1) / qz.questions.length) * 100}%; background:var(--accent)"></div>
+          <div class="progress-fill" style="width:${((qz.index + 1) / qz.queue.length) * 100}%; background:var(--accent)"></div>
         </div>
 
         <div class="quiz-q-card">
           <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap">
             <span class="pill pill-blue">${q.topic.toUpperCase()}</span>
+            <span class="pill ${q.type === "tf" ? "pill-accent" : "pill-blue"}">${q.type === "tf" ? "True / False" : "Multiple Choice"}</span>
             ${q.slideExact ? `<span class="pill pill-accent">Exact Slide Q#${q.slideNum}</span>` : ""}
+            ${q.isRetry ? `<span class="pill pill-warn">Second Chance — Missed Earlier</span>` : ""}
           </div>
+
           <h2 style="margin:0 0 10px; font-size:1.18rem">${q.q}</h2>
 
-          <div class="quiz-options">
-            ${q.options.map((opt, idx) => {
-              let cls = "";
-              if (isChecked) {
-                if (idx === q.answer) cls = "correct";
-                else if (idx === picked) cls = "incorrect";
-              }
-              return `
-                <button class="quiz-opt ${cls}" data-opt="${idx}" ${isChecked ? "disabled" : ""}>
-                  <span class="opt-letter">${letters[idx]}</span>
-                  <span>${opt}</span>
-                </button>
-              `;
-            }).join("")}
-          </div>
+          ${q.type === "tf" ? `
+            <div class="tf-options">
+              ${[true, false].map(val => {
+                let cls = "";
+                if (isChecked) {
+                  if (val === q.answer) cls = "correct";
+                  else if (val === picked) cls = "incorrect";
+                }
+                return `
+                  <button class="tf-btn ${cls}" data-tf="${val}" ${isChecked ? "disabled" : ""}>
+                    ${val ? "TRUE" : "FALSE"}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          ` : `
+            <div class="quiz-options">
+              ${q.options.map((opt, idx) => {
+                let cls = "";
+                if (isChecked) {
+                  if (idx === q.answer) cls = "correct";
+                  else if (idx === picked) cls = "incorrect";
+                }
+                return `
+                  <button class="quiz-opt ${cls}" data-opt="${idx}" ${isChecked ? "disabled" : ""}>
+                    <span class="opt-letter">${letters[idx]}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          `}
 
-          ${isChecked ? `<div class="feedback-box ${picked === q.answer ? "ok" : "bad"}"><strong>${picked === q.answer ? "Correct!" : "Incorrect."}</strong> ${q.explain}</div>` : ""}
+          ${isChecked ? `
+            <div class="feedback-box ${isCorrect ? "ok" : "bad"}">
+              <strong>${isCorrect ? "Correct!" : "Incorrect."}</strong> ${q.explain}
+            </div>
+            ${!isCorrect ? `
+              <div class="retry-notice">
+                ↻ Added back later in this quiz so you can try it again!
+              </div>
+            ` : ""}
+          ` : ""}
 
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; gap:10px">
             <button class="btn btn-secondary" id="btnPrevQ" ${qz.index === 0 ? "disabled" : ""}>← Prev</button>
             ${isChecked
-              ? `<button class="btn btn-primary" id="btnNextQ">${qz.index === qz.questions.length - 1 ? "Finish Quiz" : "Next →"}</button>`
-              : `<span class="muted" style="font-size:0.84rem">Click an option to check</span>`
+              ? `<button class="btn btn-primary" id="btnNextQ">${qz.index === qz.queue.length - 1 ? "Finish Quiz" : "Next →"}</button>`
+              : `<span class="muted" style="font-size:0.84rem">Select an answer to check</span>`
             }
           </div>
         </div>
@@ -1018,32 +1273,63 @@
       activeQuiz = null;
       renderQuizView();
     });
-    root.querySelectorAll("[data-opt]").forEach(b => b.addEventListener("click", () => {
-      const idx = Number(b.dataset.opt);
-      qz.answers[q.id] = idx;
-      qz.checked[q.id] = true;
+
+    function handleAnswer(val) {
+      qz.answers[q.instanceId] = val;
+      qz.checked[q.instanceId] = true;
+      const right = val === q.answer;
+
+      if (qz.firstTryRight[q.id] === undefined) {
+        qz.firstTryRight[q.id] = right;
+      }
+
       const ts = state.topicScores[q.topic];
-      if (ts) { ts.total += 1; if (idx === q.answer) ts.right += 1; }
-      if (idx === q.answer) {
+      if (ts && !q.isRetry) {
+        ts.total += 1;
+        if (right) ts.right += 1;
+      }
+
+      if (right) {
         state.streak += 1;
         state.missedIds = state.missedIds.filter(id => id !== q.id);
       } else {
         state.streak = 0;
         if (!state.missedIds.includes(q.id)) state.missedIds.push(q.id);
+        // Re-queue this question later in the current quiz!
+        const rc = (qz.retryCounts[q.id] || 0) + 1;
+        qz.retryCounts[q.id] = rc;
+        // Find base raw question so options re-shuffle on retry
+        const baseRaw = getAllQuestions("both").find(item => item.id === q.id) || q;
+        const retryItem = prepareQuizQuestion(baseRaw, true, rc);
+        // Place 3 questions ahead or at end if fewer than 3 remain
+        const insertAt = Math.min(qz.queue.length, qz.index + 4);
+        qz.queue.splice(insertAt, 0, retryItem);
       }
+
       saveState();
       renderActiveQuiz(root);
+    }
+
+    root.querySelectorAll("[data-opt]").forEach(b => b.addEventListener("click", () => {
+      handleAnswer(Number(b.dataset.opt));
     }));
+    root.querySelectorAll("[data-tf]").forEach(b => b.addEventListener("click", () => {
+      handleAnswer(b.dataset.tf === "true");
+    }));
+
     document.getElementById("btnPrevQ").addEventListener("click", () => {
       if (qz.index > 0) { qz.index -= 1; renderActiveQuiz(root); }
     });
     const nextBtn = document.getElementById("btnNextQ");
     if (nextBtn) nextBtn.addEventListener("click", () => {
-      if (qz.index < qz.questions.length - 1) { qz.index += 1; renderActiveQuiz(root); }
-      else {
+      if (qz.index < qz.queue.length - 1) {
+        qz.index += 1;
+        renderActiveQuiz(root);
+      } else {
         qz.finished = true;
-        const right = qz.questions.filter(item => qz.answers[item.id] === item.answer).length;
-        const pct = Math.round((right / qz.questions.length) * 100);
+        const uniqueCount = qz.initialIds.length;
+        const firstRightCount = qz.initialIds.filter(id => qz.firstTryRight[id] === true).length;
+        const pct = uniqueCount ? Math.round((firstRightCount / uniqueCount) * 100) : 100;
         state.quizzesCompleted += 1;
         if (state.bestScore === null || pct > state.bestScore) state.bestScore = pct;
         saveState();
