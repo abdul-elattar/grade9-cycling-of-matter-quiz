@@ -511,9 +511,9 @@ window.BIO_DATA = {
       q: "Which three systems interact in every biogeochemical cycle?",
       options: [
         "Living organisms, Earth processes, and chemical reactions",
-        "Solar radiation, ocean tides, and atmospheric pressure",
-        "Plant roots, cloud droplets, and tectonic plates",
-        "Biomass pyramids, thermal vents, and mineral salts"
+        "Solar radiation, ocean currents, and atmospheric pressure",
+        "Plant root systems, cloud droplets, and shifting tectonic plates",
+        "Biomass pyramids, deep thermal vents, and dissolved mineral salts"
       ],
       answer: 0,
       explain: "Page 39 & H.W. notes: Bio = living organisms, Geo = geological/Earth processes, Chemical = chemical reactions/processes."
@@ -523,10 +523,10 @@ window.BIO_DATA = {
       topic: "foundations",
       q: "Which statement best defines a 'nutrient'?",
       options: [
-        "A substance an organism creates from sunlight inside leaves",
-        "A substance an organism obtains from its environment to live",
-        "A waste gas an organism releases to cool its cells",
-        "A physical force an organism uses to move through water"
+        "A substance an organism creates from sunlight inside its leaves",
+        "A chemical substance obtained from the environment",
+        "A waste gas an organism releases into the air to cool its cells",
+        "A physical force an organism uses to move through ocean water"
       ],
       answer: 1,
       explain: "Page 39 & Slide 3: A nutrient is a chemical substance that an organism must obtain from its environment to sustain life (examples: C, N, P)."
@@ -536,10 +536,10 @@ window.BIO_DATA = {
       topic: "foundations",
       q: "Why are fewer organisms found near the top of a food web?",
       options: [
-        "Only a fraction of consumed matter and energy transfers upward",
+        "Only a fraction of consumed matter transfers upward",
         "Top consumers require far fewer atoms to build body tissue",
-        "Producers block essential minerals from reaching herbivores",
-        "Decomposers remove most nutrients before animals can eat"
+        "Producers block essential minerals from reaching primary consumers",
+        "Decomposers remove most nutrients before herbivores can feed"
       ],
       answer: 0,
       explain: "Page 39 (Chemistry Connection): At each upward link in a food web, only a fraction of matter and energy consumed is transferred to growth and cellular respiration; much is discarded."
@@ -549,10 +549,10 @@ window.BIO_DATA = {
       topic: "foundations",
       q: "When a consumer eats food in an ecosystem, what happens to that matter?",
       options: [
-        "All of it stays locked inside the organism until death",
-        "Some reacts for energy, some is stored, and some is discarded",
-        "Most of it evaporates as water vapor during digestion",
-        "Half becomes body tissue and half is destroyed as heat"
+        "All of it stays permanently locked inside the organism until death",
+        "Some reacts for energy, some is stored, some is discarded",
+        "Most of it evaporates upward as water vapor during digestion",
+        "Half becomes body tissue and the rest is destroyed as heat"
       ],
       answer: 1,
       explain: "Page 39: Some matter reacts to release energy for life functions, some is stored, and much is discarded—while total matter is conserved."
@@ -562,10 +562,10 @@ window.BIO_DATA = {
       topic: "foundations",
       q: "Which set lists four key biological and chemical processes that cycle matter through ecosystems?",
       options: [
-        "Erosion, sedimentation, uplift, and weathering",
-        "Decomposition, nitrogen fixation, photosynthesis, respiration",
-        "Evaporation, condensation, precipitation, and runoff",
-        "Mining, combustion, percolation, and transpiration"
+        "Rock erosion, ocean sedimentation, geological uplift, and weathering",
+        "Decomposition, fixation, photosynthesis, and respiration",
+        "Surface evaporation, cloud condensation, precipitation, and runoff",
+        "Mineral mining, fossil combustion, soil percolation, and transpiration"
       ],
       answer: 1,
       explain: "Pg. 44 H.W. Q1: Decomposition, nitrogen fixation, photosynthesis, and cellular respiration."
@@ -629,10 +629,10 @@ window.BIO_DATA = {
       topic: "water",
       q: "Which STEM career focuses on building systems that supply communities with clean, uncontaminated drinking water?",
       options: [
-        "Atmospheric Chemist",
+        "Atmospheric Weather Forecaster",
         "Water Resource Engineer",
         "Marine Sedimentologist",
-        "Agricultural Biologist"
+        "Agricultural Soil Biologist"
       ],
       answer: 1,
       explain: "Page 40 STEM Career Connection: Water Resource Engineers are civil engineers who create systems ensuring clean, uncontaminated water."
@@ -817,10 +817,10 @@ window.BIO_DATA = {
       topic: "phosphorus",
       q: "What is the role of decomposers in the short-term (biotic) phosphorus cycle?",
       options: [
-        "They convert soil phosphate into atmospheric gas",
-        "They return phosphate from wastes and dead matter to soil",
-        "They push ocean floor sediments up into mountain rocks",
-        "They release phosphate by burning buried fossil fuels"
+        "They convert dissolved soil phosphate into atmospheric gas",
+        "They return phosphate from waste and remains to soil",
+        "They push ocean floor sediments upward into mountain rocks",
+        "They release trapped phosphate by burning buried fossil fuels"
       ],
       answer: 1,
       explain: "Page 42 & Slide 17: When organisms die or produce waste, decomposers return phosphorus to the soil, where it can be used again."
@@ -830,10 +830,10 @@ window.BIO_DATA = {
       topic: "phosphorus",
       q: "How do minerals trapped in ocean-floor sediments become available to land organisms again?",
       options: [
-        "Geological uplift followed by weathering and erosion",
-        "Cellular respiration followed by transpiration",
-        "Evaporation from ocean surfaces into rain clouds",
-        "Denitrification by bacteria in plant root nodules"
+        "Geological uplift with weathering and erosion",
+        "Cellular respiration followed by leaf transpiration",
+        "Rapid evaporation from ocean surfaces into storm clouds",
+        "Bacterial denitrification inside plant root nodules"
       ],
       answer: 0,
       explain: "Slide 17: Phosphorus in aquatic sediments is transferred to land via geological changes and uplift, and weathering and erosion slowly release it back into the soil."
@@ -843,9 +843,9 @@ window.BIO_DATA = {
       topic: "phosphorus",
       q: "Which set of human activities increases phosphate levels in waterways and can trigger algal blooms?",
       options: [
-        "Mineral mining, sewage treatment, and fertilizer production",
-        "Tree planting, cloud seeding, and ocean desalination",
-        "Solar energy generation, wind turbines, and tidal dams",
+        "Mineral mining, sewage plants, and fertilizer use",
+        "Tree planting, artificial cloud seeding, and ocean desalination",
+        "Solar power generation, wind turbines, and hydroelectric dams",
         "Crop rotation, rainwater harvesting, and soil conservation"
       ],
       answer: 0,
