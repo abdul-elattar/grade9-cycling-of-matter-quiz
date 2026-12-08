@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 9 Biology — Cycling of Matter Mastery Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <div class="brand-badge">G9</div>
+        <div>
+          <div class="brand-title">Cycling of Matter Mastery</div>
+          <div class="brand-sub">Module 2 • Lesson 3 (pp. 39–44) • Water, Carbon/O₂, Nitrogen &amp; Phosphorus</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary">
+        <button class="nav-btn active" data-view="dashboard">Overview</button>
+        <button class="nav-btn" data-view="notes">Study Notes</button>
+        <button class="nav-btn" data-view="cycles">Interactive Cycles</button>
+        <button class="nav-btn" data-view="practice">Flashcards &amp; H.W.</button>
+        <button class="nav-btn nav-btn-cta" data-view="quiz">Quiz Simulator</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+    <section id="view-dashboard" class="view active">
+      <div class="hero-card">
+        <div class="hero-left">
+          <span class="pill pill-accent">Grade 9 Biology • Mod. 2 Lesson 3 • All 23 Packet Pages</span>
+          <h1>Master every cycle, equation &amp; quiz question.</h1>
+          <p class="hero-desc">
+            Covers all textbook sections (pp. 39–44), teacher slides, "Easy Flow" memory chains, chemical equations, Pg. 44 Homework Q1–6, YouTube Shorts, and every slide quiz question.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="switchView('quiz')">Start Full Quiz (32 Qs)</button>
+            <button class="btn btn-secondary" onclick="switchView('cycles')">Explore Cycle Diagrams</button>
+            <button class="btn btn-ghost" onclick="startMissedDrill()" id="btnHeroMissed">Drill Missed (<span id="missedCountHero">0</span>)</button>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-ring-wrap">
+            <div class="stat-big" id="overallMastery">0%</div>
+            <div class="stat-label">Overall Readiness</div>
+          </div>
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <strong id="passCount">0</strong>
+              <span>Quizzes Taken</span>
+            </div>
+            <div class="mini-stat">
+              <strong id="bestScore">—</strong>
+              <span>Best Quiz Score</span>
+            </div>
+            <div class="mini-stat">
+              <strong id="streakCount">0</strong>
+              <span>Answer Streak</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Your 5 Lesson Modules</h2>
+      <div class="topic-grid" id="topicCards"></div>
+
+      <div class="study-loop-card">
+        <div class="loop-header">
+          <div>
+            <h2>3-Step Mastery Loop</h2>
+            <p class="muted">Follow these three passes to lock in 100% on Lesson 3.</p>
+          </div>
+          <button class="btn btn-sm btn-ghost danger-text" id="btnResetProgress">Reset All Progress</button>
+        </div>
+        <div class="loop-steps">
+          <div class="loop-step">
+            <div class="step-num">Step 1</div>
+            <h3>Scan Study Notes &amp; Flows</h3>
+            <p>Review definitions (<code>matter</code>, <code>nutrient</code>, <code>biogeochemical cycle</code>), percentages (90% / 10%, 78.08% N₂), equations, and all 8 video shorts.</p>
+            <button class="btn btn-sm btn-secondary" onclick="switchView('notes')">Open Study Notes</button>
+          </div>
+          <div class="loop-step">
+            <div class="step-num">Step 2</div>
+            <h3>Interactive Diagrams &amp; H.W.</h3>
+            <p>Click hotspots &amp; solve label challenges on all 4 cycle diagrams, rebuild the 6 "Easy Flow" sequences, drill 25 flashcards, and check Pg. 44 H.W. Q1–6.</p>
+            <button class="btn btn-sm btn-secondary" onclick="switchView('cycles')">Open Cycle Lab</button>
+          </div>
+          <div class="loop-step">
+            <div class="step-num">Step 3</div>
+            <h3>Slide Quiz + Full Exam</h3>
+            <p>Run the exact 5-question Slide Quiz or the full 32-question exam. Missed items go straight into your automatic review queue.</p>
+            <button class="btn btn-sm btn-primary" onclick="switchView('quiz')">Open Quiz Simulator</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-shelf-card">
+        <div class="loop-header">
+          <div>
+            <h2>Teacher Slide Video Links (8 YouTube Shorts)</h2>
+            <p class="muted">Every visual reference link included in your packet slides, organized by cycle.</p>
+          </div>
+        </div>
+        <div class="video-grid" id="videoLinksGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: STUDY NOTES ==================== -->
+    <section id="view-notes" class="view">
+      <div class="view-header">
+        <div>
+          <h1>High-Yield Study Notes &amp; Memory Flows</h1>
+          <p class="muted">Every concept, chemical formula, "Easy Flow to Memorize", and exam trap from pp. 39–44.</p>
+        </div>
+        <div class="subtabs" id="notesFilterTabs">
+          <button class="subtab active" data-filter="all">All Notes</button>
+          <button class="subtab" data-filter="foundations">Foundations</button>
+          <button class="subtab" data-filter="water">Water Cycle</button>
+          <button class="subtab" data-filter="carbon">Carbon &amp; O₂</button>
+          <button class="subtab" data-filter="nitrogen">Nitrogen</button>
+          <button class="subtab" data-filter="phosphorus">Phosphorus</button>
+        </div>
+      </div>
+
+      <div class="atm-banner" id="atmBanner">
+        <div class="atm-title">Atmospheric Composition Quick Reference (Slide 11)</div>
+        <div class="atm-bars">
+          <div class="atm-seg atm-n2" style="width: 78.08%" title="Nitrogen: 78.08%">N₂ 78.08%</div>
+          <div class="atm-seg atm-o2" style="width: 20.95%" title="Oxygen: 20.95%">O₂ 20.95%</div>
+          <div class="atm-seg atm-other" style="width: 0.97%" title="Argon 0.93%, CO₂ 0.038%, trace gases"></div>
+        </div>
+        <div class="atm-legend">
+          <span><strong>Nitrogen (N₂):</strong> 78.08%</span>
+          <span><strong>Oxygen (O₂):</strong> 20.95%</span>
+          <span><strong>Argon:</strong> 0.93%</span>
+          <span><strong>CO₂:</strong> 0.038%</span>
+          <span><strong>Trace:</strong> Ne, He, Kr, H₂, Xe</span>
+        </div>
+      </div>
+
+      <div id="notesGrid" class="cram-grid"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: INTERACTIVE CYCLES ==================== -->
+    <section id="view-cycles" class="view">
+      <div class="view-header">
+        <div>
+          <h1>Interactive Cycle Lab</h1>
+          <p class="muted">Explore all 4 biosphere cycles visually, test your diagram labeling, sequence flows, and match chemical formulas.</p>
+        </div>
+        <div class="subtabs" id="cycleLabTabs">
+          <button class="subtab active" data-cmode="diagrams">Cycle Diagrams (4)</button>
+          <button class="subtab" data-cmode="sequencer">Flow Sequencer (6)</button>
+          <button class="subtab" data-cmode="formulas">Formula &amp; Equation Match</button>
+        </div>
+      </div>
+
+      <div id="cycleLabContainer"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: FLASHCARDS & H.W. ==================== -->
+    <section id="view-practice" class="view">
+      <div class="view-header">
+        <div>
+          <h1>Flashcards, Classification &amp; Pg. 44 Homework</h1>
+          <p class="muted">Master all 25 terms &amp; equations, sort Short-Term vs Long-Term processes, and test yourself on Pg. 44 H.W. Q1–6.</p>
+        </div>
+        <div class="subtabs" id="practiceModeTabs">
+          <button class="subtab active" data-pmode="flashcards">Flashcards (25)</button>
+          <button class="subtab" data-pmode="homework">Pg. 44 Homework (6)</button>
+          <button class="subtab" data-pmode="sorter">Short vs Long-Term (10)</button>
+        </div>
+      </div>
+
+      <div id="practiceContainer"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: QUIZ SIMULATOR ==================== -->
+    <section id="view-quiz" class="view">
+      <div id="quizContainer"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>Grade 9 Biology • Cycling of Matter (Module 2, Lesson 3, pp. 39–44) • Progress saves locally in your browser.</div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
