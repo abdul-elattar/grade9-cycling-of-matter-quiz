@@ -1206,7 +1206,7 @@
 
         <div class="quiz-q-card">
           <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap">
-            <span class="pill pill-blue">${q.topic.toUpperCase()}</span>
+            ${isChecked ? `<span class="pill pill-blue">${q.topic.toUpperCase()}</span>` : ""}
             <span class="pill ${q.type === "tf" ? "pill-accent" : "pill-blue"}">${q.type === "tf" ? "True / False" : "Multiple Choice"}</span>
             ${q.slideExact ? `<span class="pill pill-accent">Exact Slide Q#${q.slideNum}</span>` : ""}
             ${q.isRetry ? `<span class="pill pill-warn">Second Chance — Missed Earlier</span>` : ""}
